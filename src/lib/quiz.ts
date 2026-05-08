@@ -67,10 +67,10 @@ export function buildPersonalizedResult(answers: QuizAnswers): {
   const challenge = answers['challenge']
 
   const headlines: Record<string, string> = {
-    lose_weight: 'Seu plano para queimar gordura está pronto!',
-    endurance: 'Seu plano de resistência está pronto!',
-    performance: 'Seu plano de alta performance está pronto!',
-    active: 'Seu plano para se manter ativo está pronto!',
+    lose_weight: 'Baixe agora, gratuitamente, o app BioPeak',
+    endurance: 'Baixe agora, gratuitamente, o app BioPeak',
+    performance: 'Baixe agora, gratuitamente, o app BioPeak',
+    active: 'Baixe agora, gratuitamente, o app BioPeak',
   }
 
   const challenges: Record<string, string> = {

@@ -14,7 +14,6 @@ function App() {
   const [quizIndex, setQuizIndex] = useState(0)
   const [answers, setAnswers] = useState<QuizAnswers>({})
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
-  const [userName, setUserName] = useState('')
 
   const currentStep =
     phase === 'quiz'
@@ -37,19 +36,16 @@ function App() {
     }, 350)
   }
 
-  function handleCaptureSuccess(name: string) {
-    setUserName(name)
-    setPhase('download')
-  }
-
   const result = buildPersonalizedResult(answers)
 
   return (
     <div className="min-h-svh flex flex-col items-center justify-start bg-[#0a0a0a] px-4 py-8">
       <div className="w-full max-w-md mb-8 flex items-center gap-2">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-black font-black text-sm">
-          B
-        </div>
+        <img
+          src="https://grcwlmltlcltmwbhdpky.supabase.co/storage/v1/object/public/Geral/BioPeak%2010124%20White%20Icon.png"
+          alt="BioPeak"
+          className="w-8 h-8 rounded-xl"
+        />
         <span className="text-white font-bold tracking-tight">BioPeak</span>
       </div>
 
@@ -67,11 +63,10 @@ function App() {
             />
           )}
           {phase === 'capture' && (
-            <CaptureStep onSuccess={handleCaptureSuccess} />
+            <CaptureStep onSuccess={() => setPhase('download')} />
           )}
           {phase === 'download' && (
             <DownloadStep
-              name={userName}
               headline={result.headline}
               description={result.description}
             />

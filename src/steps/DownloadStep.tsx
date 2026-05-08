@@ -1,38 +1,33 @@
 interface Props {
-  name: string
   headline: string
   description: string
 }
 
-const APP_STORE_URL = 'https://apps.apple.com/app/biopeak/id6740271990'
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.biopeak'
+const APP_STORE_URL = 'https://apps.apple.com/br/app/biopeak-ai/id6752911184'
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.biopeakai.performance'
+const VIDEO_URL = 'https://grcwlmltlcltmwbhdpky.supabase.co/storage/v1/object/public/Geral/Flow_202604151242.mp4'
+const LOGO_URL = 'https://grcwlmltlcltmwbhdpky.supabase.co/storage/v1/object/public/Geral/BioPeak%2010124%20White%20Icon.png'
 
-export function DownloadStep({ name, headline, description }: Props) {
+export function DownloadStep({ headline, description }: Props) {
   return (
     <div className="w-full text-center">
-      <div className="text-5xl mb-4">🏆</div>
-      <h2 className="text-2xl font-bold text-white mb-3 leading-tight">
-        {name ? `${name.split(' ')[0]}, ` : ''}{headline}
+      <img src={LOGO_URL} alt="BioPeak" className="w-16 h-16 mx-auto mb-4 rounded-2xl" />
+      <h2 className="text-2xl font-bold text-white mb-2 leading-tight">
+        {headline}
       </h2>
-      <p className="text-white/60 text-sm mb-8 leading-relaxed">
+      <p className="text-white/60 text-sm mb-6 leading-relaxed">
         {description}
       </p>
 
-      <div className="bg-white/5 rounded-2xl p-4 mb-8 border border-white/10">
-        <p className="text-white/40 text-xs uppercase tracking-widest mb-3">O que você vai ter</p>
-        <div className="flex flex-col gap-2 text-left">
-          {[
-            '📊 Dashboard de evolução em tempo real',
-            '🤖 Coach de IA com análises personalizadas',
-            '🗺️ Mapa GPS com métricas ao vivo',
-            '🏅 Sistema de conquistas e metas',
-            '😴 Análise de sono e recuperação',
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-2 text-sm text-white/70">
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
+      <div className="relative w-full rounded-2xl overflow-hidden mb-6 bg-black border border-white/10">
+        <video
+          src={VIDEO_URL}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full"
+        />
       </div>
 
       <div className="flex flex-col gap-3">
